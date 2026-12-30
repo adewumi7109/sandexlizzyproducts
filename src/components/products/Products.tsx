@@ -43,7 +43,7 @@ function Products() {
   }, []);
 
   const handlePurchase = (product: Product) => {
-    const message = `Hello Sandexlizzy, I want to buy the following product:\n\n🛒 *Product:* ${product.name}\n💰 *Price:* ₦${product.price}\n🖼 *Image:* ${product.image_url}\n\nPlease provide me with payment details.`;
+    const message = `Hello Sandmos, I want to buy the following product:\n\n🛒 *Product:* ${product.name}\n💰 *Price:* ₦${product.price}\n🖼 *Image:* ${product.image_url}\n\nPlease provide me with payment details.`;
     const whatsappUrl = `https://wa.me/${adminNumber}?text=${encodeURIComponent(
       message
     )}`;

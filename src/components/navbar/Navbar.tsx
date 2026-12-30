@@ -11,7 +11,7 @@ function Navbar() {
       <div className={styles.introBanner}>
         <div className="wrapper">
           <div>
-            Welcome to our new exciting website! We remain the same Sandexlizzy
+            Welcome to our new exciting website! We remain the same Sandmos
             world global limited.
           </div>
         </div>
@@ -20,7 +20,7 @@ function Navbar() {
       <div className={styles.navCont}>
         <div className="wrapper">
           <div className={styles.mainNav}>
-            <div className={styles.logo}>SANDEXLIZZY</div>
+            <div className={styles.logo}>SANDMOS</div>
 
             <div className={styles.searchBar}>
               <form action="">

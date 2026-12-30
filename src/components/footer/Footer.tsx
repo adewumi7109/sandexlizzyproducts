@@ -31,7 +31,7 @@ function Footer() {
       </div>
 
       <div className={styles.copy}>
-        &copy; {new Date().getFullYear()} Sandexlizzy. All rights reserved.
+        &copy; {new Date().getFullYear()} Sandmos. All rights reserved.
       </div>
     </footer>
   );

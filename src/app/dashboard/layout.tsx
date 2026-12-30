@@ -12,8 +12,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Sandexlizzy",
-  description: "Sandexlizzy Solar",
+  title: "Sandmos",
+  description: "Sandmos Solar",
 };
 
 export default function DashboardLayout({
