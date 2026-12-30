@@ -1,42 +1,4 @@
-import React from "react";
+import {FiTruck,FiCreditCard,FiClock,FiTag} from "react-icons/fi";
 import styles from "./features.module.css";
-import { FaGift, FaTruck } from "react-icons/fa";
-import { FiRefreshCcw } from "react-icons/fi";
-import { HiChevronDoubleRight } from "react-icons/hi";
-
-function Features() {
-  return (
-    <div className="wrapper">
-      <div className={styles.cont}>
-        <div>
-          <FaTruck className={styles.icon} />
-          <p>
-            Free Delivery in Akure <br />
-           <span> For Order Above N100,000</span>
-          </p>
-        </div>
-        <div>
-          <FiRefreshCcw className={styles.icon} />
-          <p>
-            Pay On Delivery <br />
-           <span> Akure Only</span>
-          </p>
-        </div>
-        <div>
-          <HiChevronDoubleRight className={styles.icon}/>
-          <p>
-            Fast Shipping <br /><span>1 - 3 Days</span>
-          </p>
-        </div>
-        <div>
-          <FaGift className={styles.icon}/>
-          <p>
-          Lowest Price <br /><span>Best Deals</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default Features;
+const benefits=[{icon:FiTruck,title:"Free delivery",text:"Akure orders above ₦100,000"},{icon:FiCreditCard,title:"Pay on delivery",text:"Available in Akure"},{icon:FiClock,title:"Fast shipping",text:"1–3 days"},{icon:FiTag,title:"Great value",text:"Competitive prices"}];
+export default function Features(){return <section className={"wrapper "+styles.section} aria-label="Shopping benefits"><div className={styles.grid}>{benefits.map(({icon:Icon,title,text})=><div className={styles.item} key={title}><span className={styles.icon}><Icon/></span><div><h3>{title}</h3><p>{text}</p></div></div>)}</div></section>}

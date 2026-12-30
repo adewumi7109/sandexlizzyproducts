@@ -1,47 +1,9 @@
-
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-  /* --primaryColor:#A020F0;
-
-  --secondaryColor:rgba(31, 41, 55, 0.1); */
-    /* --primaryColor:#A020F0; */
-
- --primaryColor: #273753;        /* Dark charcoal grey - for buttons, CTAs */
---secondaryColor: #E2E8F0;      /* Light grey - for backgrounds, cards */
-
-}
-
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.wrapper{
-  width: 95%;
-  margin: 0 auto;
-}
-
-ul{ list-style: none;}
+:root{--navy:#08265b;--deep:#061a3b;--gold:#ffbd16;--primaryColor:#08265b;--secondaryColor:#edf2f8;--ink:#122440;--muted:#52647a;--line:#dce4ef;--background:#fff;--foreground:#122440}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}ul{list-style:none}button,input,textarea{font:inherit}button{cursor:pointer}
+.wrapper{width:min(1240px,calc(100% - 64px));margin:0 auto}
+:focus-visible{outline:3px solid #e4a500;outline-offset:4px}
+@media(max-width:640px){.wrapper{width:calc(100% - 32px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
