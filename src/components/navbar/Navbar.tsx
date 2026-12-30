@@ -1,11 +1,25 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import {FiMenu,FiX,FiPhone,FiSearch} from "react-icons/fi";
 import Brand from "../brand/Brand";
 import styles from "./navbar.module.css";
 export default function Navbar(){
  const [open,setOpen]=useState(false);
- function selectCategory(category:string){window.dispatchEvent(new CustomEvent("sandmos-filter",{detail:category}));setOpen(false)}
+ const [search,setSearch]=useState("");
+ const [focused,setFocused]=useState(false);
+ const [suggestions,setSuggestions]=useState<{id:number;name:string}[]>([]);
+ useEffect(()=>{
+  const reset=()=>setSearch("");
+  const receive=(e:Event)=>setSuggestions((e as CustomEvent<{id:number;name:string}[]>).detail);
+  window.addEventListener("sandmos-search-reset",reset);
+  window.addEventListener("sandmos-search-results",receive);
+  return ()=>{window.removeEventListener("sandmos-search-reset",reset);window.removeEventListener("sandmos-search-results",receive)};
+ },[]);
+ function updateSearch(value:string){
+  setSearch(value);
+  window.dispatchEvent(new CustomEvent("sandmos-search",{detail:value}));
+ }
+ function selectCategory(category:string){setSearch("");window.dispatchEvent(new CustomEvent("sandmos-filter",{detail:category}));setOpen(false)}
  return <header className={styles.header}>
  <div className={styles.top}><div className={"wrapper "+styles.topInner}><span>Solar · Energy · Solutions</span><a href="tel:+2348036026669"><FiPhone/> 0803 602 6669</a></div></div>
  <div className={"wrapper "+styles.main}>
@@ -17,7 +31,15 @@ export default function Navbar(){
  <a href="#products" onClick={()=>selectCategory("electronics")}>Electronics</a>
  <a href="#contact" onClick={()=>setOpen(false)}>Contact</a>
  </nav>
- <form className={styles.search} onSubmit={e=>{e.preventDefault();const q=new FormData(e.currentTarget).get("q")?.toString()||"";window.dispatchEvent(new CustomEvent("sandmos-search",{detail:q}));setOpen(false);document.getElementById("products")?.scrollIntoView({behavior:"smooth"})}}>
- <input name="q" placeholder="Search products" aria-label="Search products"/><button aria-label="Search"><FiSearch/></button></form>
+ <form role="search" className={styles.search} onFocus={()=>setFocused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(false)}} onKeyDown={e=>{if(e.key==="Escape")setFocused(false)}} onSubmit={e=>{e.preventDefault();setFocused(false);setOpen(false);document.getElementById("products")?.scrollIntoView({behavior:"smooth"})}}>
+ <input type="search" name="q" value={search} onChange={e=>{updateSearch(e.target.value);setFocused(true)}} placeholder="Search products" aria-label="Search products"/>
+ {search&&<button type="button" className={styles.clear} aria-label="Clear search" onClick={()=>updateSearch("")}><FiX/></button>}
+ <button type="submit" aria-label="Go to search results"><FiSearch/></button>
+ {focused&&search.trim()&&<div className={styles.suggestions}>
+ <span>Matching products</span>
+ {suggestions.length?suggestions.slice(0,5).map(p=><a key={p.id} href={`#product-${p.id}`} onClick={()=>setFocused(false)}>{p.name}</a>):<p>No matches found</p>}
+ <button type="submit" className={styles.allResults}>View catalog results</button>
+ </div>}
+ </form>
  </div></header>
 }
