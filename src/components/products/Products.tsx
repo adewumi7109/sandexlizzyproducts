@@ -1,6 +1,6 @@
 "use client";
-import {useEffect,useMemo,useState} from "react";
-import {FiArrowUpRight,FiPackage,FiSearch} from "react-icons/fi";
+import {useEffect,useMemo,useRef,useState} from "react";
+import {FiArrowUpRight,FiPackage,FiSearch,FiX} from "react-icons/fi";
 import {FaWhatsapp} from "react-icons/fa";
 import {supabase} from "@/lib/supabaseClient";
 import styles from "./products.module.css";
@@ -18,6 +18,16 @@ export default function Products(){
  const [failed,setFailed]=useState(false);
  const [category,setCategory]=useState("");
  const [query,setQuery]=useState("");
+ const [selected,setSelected]=useState<Product|null>(null);
+ const dialogRef=useRef<HTMLDialogElement>(null);
+ useEffect(()=>{
+  const dialog=dialogRef.current;
+  if(!selected||!dialog)return;
+  if(!dialog.open)dialog.showModal();
+  const previousOverflow=document.body.style.overflow;
+  document.body.style.overflow="hidden";
+  return ()=>{document.body.style.overflow=previousOverflow};
+ },[selected]);
  useEffect(()=>{
   let active=true;
   async function load(){
@@ -53,9 +63,9 @@ export default function Products(){
   setQuery("");
   window.dispatchEvent(new Event("sandmos-search-reset"));
  }
- function buy(p:Product){
+ function whatsappUrl(p:Product){
   const message="Hello Sandmos, I want to buy the following product:\n\nProduct: "+p.name+"\nPrice: ₦"+p.price+(p.image_url?"\nImage: "+p.image_url:"")+"\n\nPlease provide me with payment details.";
-  window.open("https://wa.me/2348036026669?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+  return "https://wa.me/2348036026669?text="+encodeURIComponent(message);
  }
  return <section id="products" className={styles.section}><div className="wrapper">
  <div className={styles.heading}><div><div className={styles.kicker}><span/> THE CATALOG</div><h2>Explore our products</h2><p>Solar equipment and electronics for everyday power needs.</p></div>
@@ -66,7 +76,22 @@ export default function Products(){
  visible.length===0?<div className={styles.empty}>{query?<FiSearch/>:<FiPackage/>}<h3>{query||category?"No matching products":"No products available yet"}</h3><p>{query||category?"Try another search or category.":"Contact our team for current availability."}</p><a href="https://wa.me/2348036026669" target="_blank" rel="noopener noreferrer">Contact Sandmos <FiArrowUpRight/></a></div>:
  <div className={styles.grid}>{visible.map(p=><article id={`product-${p.id}`} key={p.id} className={styles.card}>
  <ProductImage key={p.image_url||"no-image"} url={p.image_url} name={p.name}/>
- <div className={styles.body}><h3>{p.name}</h3><p>{p.description}</p><div className={styles.bottom}><div><small>Price</small><strong>{new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:2}).format(p.price)}</strong></div>
- <button onClick={()=>buy(p)}><FaWhatsapp/> Buy on WhatsApp</button></div></div></article>)}</div>}
- </div></section>
+ <div className={styles.body}><h3><button className={styles.detailTrigger} aria-label={`View details for ${p.name}`} onClick={()=>setSelected(p)}>{p.name} <FiArrowUpRight aria-hidden="true"/></button></h3><p>{p.description}</p><div className={styles.bottom}><div><small>Price</small><strong>{new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:2}).format(p.price)}</strong></div>
+ <a href={whatsappUrl(p)} target="_blank" rel="noopener noreferrer"><FaWhatsapp/> Buy on WhatsApp</a></div></div></article>)}</div>}
+ </div>
+ <dialog ref={dialogRef} className={styles.dialog} aria-labelledby="product-detail-title"
+  onClose={()=>setSelected(null)} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}}>
+  {selected&&<div className={styles.dialogContent}>
+   <button className={styles.close} aria-label="Close product details" onClick={()=>dialogRef.current?.close()}><FiX/></button>
+   <div className={styles.detailImage}><ProductImage key={selected.image_url||"no-image"} url={selected.image_url} name={selected.name}/></div>
+   <div className={styles.details}>
+    <div className={styles.kicker}><span/> PRODUCT DETAILS</div>
+    <h2 id="product-detail-title">{selected.name}</h2>
+    <p className={styles.fullDescription}>{selected.description||"No description available."}</p>
+    <div className={styles.detailPrice}><small>Price</small><strong>{new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN",maximumFractionDigits:2}).format(selected.price)}</strong></div>
+    <a className={styles.detailBuy} href={whatsappUrl(selected)} target="_blank" rel="noopener noreferrer"><FaWhatsapp/> Buy on WhatsApp</a>
+   </div>
+  </div>}
+ </dialog>
+ </section>
 }
