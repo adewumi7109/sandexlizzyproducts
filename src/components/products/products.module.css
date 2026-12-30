@@ -63,3 +63,9 @@
  .detailImage .image{height:220px;min-height:0}
  .details{padding:20px;gap:12px}
 }
+.bottom a{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;background:#087443;color:white;border-radius:8px;padding:11px 13px;font-size:13px;font-weight:650}
+.bottom a:hover,.detailBuy:hover{background:#065c35;color:white}
+.detailBuy{background:#087443}
+@media(max-width:600px){
+ .bottom a{width:100%;min-height:36px;padding:8px 5px;font-size:12px;gap:5px}
+}
